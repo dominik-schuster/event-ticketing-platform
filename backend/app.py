@@ -158,7 +158,7 @@ class ScanLog(db.Model):
     __tablename__ = "scan_logs"
 
     id = db.Column(db.Integer, primary_key=True)
-    ticket_id = db.Column(db.Integer, db.ForeignKey("tickets.id"), nullable=False)
+    ticket_id = db.Column(db.Integer, db.ForeignKey("tickets.id"), nullable=True)
     scanned_at = db.Column(db.DateTime, default=datetime.datetime.utcnow)
     status = db.Column(db.String(20), nullable=False)  # success|already_scanned|invalid
     scanned_by = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=True)
@@ -596,8 +596,9 @@ def scan_ticket():
     ticket = Ticket.query.filter_by(secret_qr_code=qr_code).first()
 
     if not ticket:
-        # ticket_id has a FK constraint, so an invalid/unrecognized code cannot be persisted
-        # as a ScanLog row (there's no real ticket to attach it to). Reject without logging.
+        log = ScanLog(ticket_id=None, status="invalid", scanned_by=g.current_user.id)
+        db.session.add(log)
+        db.session.commit()
         return jsonify({"status": "invalid", "message": "Ticket not recognized."}), 404
 
     if event_belongs_to_other_organizer(ticket, g.current_user):
