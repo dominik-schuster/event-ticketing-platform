@@ -1,33 +1,25 @@
-# event-ticketing-platform
+# Event Ticketing Platform
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+Aplicație web dezvoltată în Next.js pentru gestionarea și vânzarea de bilete la evenimente.
 
-## Built with v0
+## Setup local
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
-
-[Continue working on v0 →](https://v0.app/chat/projects/prj_K4h9XOInmun5ixB1XHiHx9Rt5LRY)
-
-## Getting Started
-
-First, run the development server:
+Instalează dependențele și pornește serverul de development:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Intră pe `http://localhost:3000`. Pagina principală este în `app/page.tsx` și se actualizează automat pe măsură ce editezi fișierele.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structură & notițe
 
-## Learn More
+- Routing-ul și paginile sunt în `app/`.
+- Orice push sau merge pe `main` va declanșa automat deploy-ul.
+- Variabilele de mediu (plăți, DB, chei API etc.) se pun în `.env.local` — ai grijă să nu le comiți în repo.
 
-To learn more, take a look at the following resources:
+## Resurse utile
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+- [Next.js Docs](https://nextjs.org/docs)
+- [Next.js Learn](https://nextjs.org/learn)
